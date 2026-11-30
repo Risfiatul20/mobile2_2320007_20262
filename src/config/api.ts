@@ -5,7 +5,7 @@ const ENV_API_URL = process.env.EXPO_PUBLIC_API_URL?.trim();
 
 const DEV_FALLBACK = "http://192.168.1.7:8000/api";
 const PRODUCTION_FALLBACK =
-  "https://ganti-dengan-domain-railway.up.railway.app/api";
+  "https://laravel-backend-production-629a0687.up.railway.app/api";
 
 function normalizeApiUrl(url: string): string {
   const clean = url.replace(/\/+$/, "");
