@@ -1,4 +1,5 @@
 import { tabNavColors, tabStyles } from "@/src/styles/tabStyles";
+import { palette } from "@/src/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { View } from "react-native";
@@ -8,10 +9,15 @@ type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
 function TabIcon({ name, focused }: { name: IoniconName; focused: boolean }) {
   return (
-    <View style={tabStyles.iconContainer}>
+    <View
+      style={[
+        tabStyles.iconContainer,
+        focused && tabStyles.iconContainerActive,
+      ]}
+    >
       <Ionicons
         name={name}
-        size={24}
+        size={18}
         color={focused ? tabNavColors.active : tabNavColors.inactive}
       />
     </View>
@@ -25,22 +31,21 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: tabNavColors.active,
         tabBarInactiveTintColor: tabNavColors.inactive,
         tabBarStyle: [
           tabStyles.tabBar,
           {
-            height: 62 + bottomInset,
+            height: 58 + bottomInset,
             paddingBottom: bottomInset,
           },
         ],
         tabBarItemStyle: tabStyles.tabBarItem,
         tabBarLabelStyle: tabStyles.tabBarLabel,
         tabBarHideOnKeyboard: true,
-        headerStyle: tabStyles.headerStyle,
-        headerTintColor: tabNavColors.headerTint,
-        headerTitleStyle: tabStyles.headerTitleStyle,
-        headerShadowVisible: false,
+        tabBarAllowFontScaling: false,
+        sceneStyle: { backgroundColor: palette.paper },
       }}
     >
       <Tabs.Screen
@@ -67,7 +72,7 @@ export default function TabsLayout() {
         name="transaksi"
         options={{
           title: "Transaksi",
-          tabBarLabel: "Transaksi",
+          tabBarLabel: "Kasir",
           tabBarIcon: ({ focused }) => (
             <TabIcon name={focused ? "cart" : "cart-outline"} focused={focused} />
           ),
@@ -77,9 +82,12 @@ export default function TabsLayout() {
         name="report"
         options={{
           title: "Laporan",
-          tabBarLabel: "Report",
+          tabBarLabel: "Laporan",
           tabBarIcon: ({ focused }) => (
-            <TabIcon name={focused ? "stats-chart" : "stats-chart-outline"} focused={focused} />
+            <TabIcon
+              name={focused ? "stats-chart" : "stats-chart-outline"}
+              focused={focused}
+            />
           ),
         }}
       />
@@ -89,7 +97,10 @@ export default function TabsLayout() {
           title: "Profil Pengguna",
           tabBarLabel: "Profil",
           tabBarIcon: ({ focused }) => (
-            <TabIcon name={focused ? "people" : "people-outline"} focused={focused} />
+            <TabIcon
+              name={focused ? "person" : "person-outline"}
+              focused={focused}
+            />
           ),
         }}
       />

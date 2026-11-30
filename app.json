@@ -2,19 +2,22 @@
   "expo": {
     "name": "2320007-RisfiatulAdawiyah",
     "slug": "2320007-risfiatuladawiyah",
-    "owner": "alvamobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "mobile2",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
+    "androidStatusBar": {
+      "backgroundColor": "#F1ECDF",
+      "barStyle": "dark-content"
+    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "package": "com.alvamobile.risfiatuladawiyah",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F1ECDF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,7 +36,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#F1ECDF"
         }
       ],
       [

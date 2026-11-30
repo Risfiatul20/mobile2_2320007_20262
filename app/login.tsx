@@ -1,17 +1,21 @@
 import { loginApi, saveAuthSession } from "@/src/services/authService";
 import { authStyles } from "@/src/styles/authStyles";
+import { palette } from "@/src/theme";
+import {
+  AppText,
+  Button,
+  Card,
+  Field,
+  PasswordToggle,
+} from "@/src/components/ui";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -21,15 +25,12 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [focusedField, setFocusedField] = useState<"email" | "password" | null>(
-    null
-  );
 
   const handleLogin = async () => {
     if (!email.trim() || !password.trim()) {
       Alert.alert(
-        "Input Belum Lengkap",
-        "Silakan masukkan email dan password Anda."
+        "Input belum lengkap",
+        "Silakan masukkan email dan kata sandi Anda.",
       );
       return;
     }
@@ -47,7 +48,7 @@ export default function LoginScreen() {
         error instanceof Error
           ? error.message
           : "Terjadi kesalahan saat masuk ke akun.";
-      Alert.alert("Login Gagal", message);
+      Alert.alert("Login gagal", message);
     } finally {
       setLoading(false);
     }
@@ -64,121 +65,136 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={authStyles.headerArea}>
-            <View style={authStyles.logoBadge}>
-              <Ionicons name="shield-checkmark" size={30} color="#2563EB" />
+          <View style={authStyles.hero}>
+            <View style={authStyles.heroTopRow}>
+              <View style={authStyles.heroBrandRow}>
+                <View style={authStyles.heroBrandMark}>
+                  <AppText style={authStyles.heroBrandMarkText}>R</AppText>
+                </View>
+                <View>
+                  <AppText variant="label" color={palette.paper}>
+                    Risfiatul / Mobile 2
+                  </AppText>
+                  <AppText
+                    variant="mono"
+                    color={palette.paperDeep}
+                    style={authStyles.heroKicker}
+                  >
+                    Toko & operasional
+                  </AppText>
+                </View>
+              </View>
+              <AppText variant="label" color={palette.accentSoft}>
+                2026
+              </AppText>
             </View>
-            <Text style={authStyles.title}>Selamat Datang</Text>
-            <Text style={authStyles.subtitle}>
-              Masuk ke akun Anda untuk mengakses portal praktikum Mobile 2
-            </Text>
+
+            <AppText variant="display" style={authStyles.heroTitle}>
+              Meja kerja{"\n"}dimulai di sini.
+            </AppText>
+            <AppText style={authStyles.heroSubtitle}>
+              Satu pintu untuk katalog, transaksi, laporan, dan profil toko.
+              Rapi sejak login, tenang sampai logout.
+            </AppText>
+
+            <View style={authStyles.heroRule} />
+            <View style={authStyles.heroMetaRow}>
+              <AppText variant="mono" style={authStyles.heroMeta}>
+                Portal praktikum
+              </AppText>
+              <AppText variant="mono" style={authStyles.heroMetaRight}>
+                2320007
+              </AppText>
+            </View>
           </View>
 
-          <View style={authStyles.card}>
-            <View style={authStyles.formGroup}>
-              <Text style={authStyles.label}>Alamat Email</Text>
-              <View
-                style={[
-                  authStyles.inputWrapper,
-                  focusedField === "email" && authStyles.inputWrapperFocused,
-                ]}
-              >
-                <Ionicons
-                  name="mail-outline"
-                  size={20}
-                  color={focusedField === "email" ? "#2563EB" : "#64748B"}
-                  style={authStyles.inputIcon}
-                />
-                <TextInput
-                  style={authStyles.input}
+          <View style={authStyles.formWrap}>
+            <Card style={{ gap: 18 }}>
+              <View style={authStyles.formHeader}>
+                <AppText variant="label" color={palette.accent}>
+                  Akses akun
+                </AppText>
+                <AppText variant="title" style={authStyles.formTitle}>
+                  Masuk ke akun.
+                </AppText>
+                <AppText variant="subtitle" style={authStyles.formSubtitle}>
+                  Gunakan email yang sudah terdaftar untuk melanjutkan ke
+                  dashboard operasional.
+                </AppText>
+              </View>
+
+              <View style={authStyles.fieldStack}>
+                <Field
+                  label="Alamat email"
+                  icon="mail-outline"
                   placeholder="nama@kampus.ac.id"
-                  placeholderTextColor="#94A3B8"
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  autoCorrect={false}
                   editable={!loading}
                   value={email}
                   onChangeText={setEmail}
-                  onFocus={() => setFocusedField("email")}
-                  onBlur={() => setFocusedField(null)}
                 />
-              </View>
-            </View>
-
-            <View style={authStyles.formGroup}>
-              <Text style={authStyles.label}>Kata Sandi</Text>
-              <View
-                style={[
-                  authStyles.inputWrapper,
-                  focusedField === "password" && authStyles.inputWrapperFocused,
-                ]}
-              >
-                <Ionicons
-                  name="lock-closed-outline"
-                  size={20}
-                  color={focusedField === "password" ? "#2563EB" : "#64748B"}
-                  style={authStyles.inputIcon}
-                />
-                <TextInput
-                  style={authStyles.input}
+                <Field
+                  label="Kata sandi"
+                  icon="lock-closed-outline"
                   placeholder="Masukkan kata sandi"
-                  placeholderTextColor="#94A3B8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
                   value={password}
                   onChangeText={setPassword}
-                  onFocus={() => setFocusedField("password")}
-                  onBlur={() => setFocusedField(null)}
+                  rightAccessory={
+                    <PasswordToggle
+                      visible={showPassword}
+                      onPress={() => setShowPassword((current) => !current)}
+                    />
+                  }
                 />
-                <TouchableOpacity
-                  style={authStyles.eyeButton}
-                  onPress={() => setShowPassword(!showPassword)}
-                >
-                  <Ionicons
-                    name={showPassword ? "eye-off-outline" : "eye-outline"}
-                    size={20}
-                    color="#64748B"
-                  />
-                </TouchableOpacity>
               </View>
-            </View>
 
-            <TouchableOpacity
-              style={[
-                authStyles.primaryButton,
-                loading && authStyles.primaryButtonDisabled,
-              ]}
-              activeOpacity={0.85}
-              disabled={loading}
-              onPress={handleLogin}
-            >
-              {loading ? (
-                <ActivityIndicator color="#FFFFFF" />
-              ) : (
-                <>
-                  <Text style={authStyles.primaryButtonText}>
-                    Masuk Sekarang
-                  </Text>
-                  <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-                </>
-              )}
-            </TouchableOpacity>
+              <View style={authStyles.actionStack}>
+                <Button
+                  label="Masuk sekarang"
+                  iconRight="arrow-forward"
+                  loading={loading}
+                  onPress={handleLogin}
+                />
 
-            <View style={authStyles.dividerRow}>
-              <View style={authStyles.dividerLine} />
-              <Text style={authStyles.dividerText}>atau</Text>
-              <View style={authStyles.dividerLine} />
-            </View>
+                <View style={authStyles.dividerRow}>
+                  <View style={authStyles.dividerLine} />
+                  <AppText variant="label" style={authStyles.dividerText}>
+                    atau
+                  </AppText>
+                  <View style={authStyles.dividerLine} />
+                </View>
 
-            <View style={authStyles.footerRow}>
-              <Text style={authStyles.footerText}>Belum punya akun?</Text>
-              <TouchableOpacity
-                disabled={loading}
-                onPress={() => router.push("/register")}
-              >
-                <Text style={authStyles.footerLink}>Daftar Sekarang</Text>
-              </TouchableOpacity>
-            </View>
+                <View style={authStyles.linkRow}>
+                  <AppText variant="caption" style={authStyles.linkCopy}>
+                    Belum punya akun? Daftar dulu agar data toko tersimpan.
+                  </AppText>
+                  <AppText
+                    style={authStyles.linkAction}
+                    onPress={() => router.push("/register")}
+                    suppressHighlighting
+                  >
+                    Daftar
+                  </AppText>
+                </View>
+              </View>
+
+              <View style={authStyles.noteRow}>
+                <Ionicons
+                  name="shield-checkmark-outline"
+                  size={15}
+                  color={palette.forest}
+                />
+                <AppText variant="caption" style={authStyles.noteText}>
+                  Sesi disimpan di perangkat. Logout akan menghapus token dari
+                  server.
+                </AppText>
+              </View>
+            </Card>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
